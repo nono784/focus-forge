@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Focus Forge — Pomodoro Timer</title>
+<meta name="description" content="A calm, animated Pomodoro timer: 25 minutes of focus, 5 minutes of rest, ten complete themes and lyric-free soundscapes." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Focus Forge" />
+<meta property="og:title" content="Focus Forge — a Pomodoro timer that feels good" />
+<meta property="og:description" content="25 minutes of focus, 5 minutes to breathe. Ten animated themes, lyric-free soundscapes, offline-ready." />
+<meta property="og:image" content="https://files.catbox.moe/c6fgzp.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Focus Forge — a Pomodoro timer that feels good" />
+<meta name="twitter:description" content="25 minutes of focus, 5 minutes to breathe. Ten animated themes, lyric-free soundscapes, offline-ready." />
+<meta name="twitter:image" content="https://files.catbox.moe/c6fgzp.png" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0b0708" />
+<meta name="application-name" content="Focus Forge" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Focus Forge" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/favicon.png" sizes="64x64" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="themes.css" />
+</head>
+<body data-phase="work" data-theme="ember">
+
+<script>
+  (function () {
+    try {
+      var saved = JSON.parse(localStorage.getItem('focusforge.v1'));
+      var theme = saved && saved.settings && saved.settings.theme;
+      if (theme && /^[a-z]+$/.test(theme)) document.body.dataset.theme = theme;
+    } catch (e) { /* first run */ }
+  })();
+</script>
+
+<div class="aurora" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</div>
+
+<canvas id="dust" class="dust" aria-hidden="true"></canvas>
+<canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span>Focus&nbsp;Forge</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSound" title="Soundscapes (M)" aria-label="Open soundscapes" aria-pressed="false">
+        <svg class="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="icon-btn" id="btnMini" title="Mini timer (P)" aria-label="Open mini timer" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2.5" />
+          <rect x="12" y="12.5" width="6.5" height="5" rx="1" fill="currentColor" stroke="none" opacity="0.85" />
+        </svg>
+      </button>
+      <button class="icon-btn" id="btnFocus" title="Focus mode (F)" aria-label="Enter focus mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+          <path d="M16 3h3a2 2 0 0 1 2 2v3" />
+          <path d="M8 21H5a2 2 0 0 1-2-2v-3" />
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+        </svg>
+      </button>
+      <button class="icon-btn" id="btnSettings" title="Settings" aria-label="Open settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.08A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.08A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="timer" aria-label="Pomodoro timer">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 320 320" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop class="s1" offset="0" />
+              <stop class="s2" offset="1" />
+            </linearGradient>
+          </defs>
+          <circle class="ticks" cx="160" cy="160" r="158" />
+          <circle class="track" cx="160" cy="160" r="146" />
+          <circle class="progress" id="progress" cx="160" cy="160" r="146" transform="rotate(-90 160 160)" />
+          <circle class="head" id="head" cx="160" cy="14" r="5" />
+        </svg>
+
+        <div class="ring-inner">
+          <div class="phase-label" id="phaseLabel">Focus</div>
+          <div class="time" id="time" role="timer" aria-live="off">25:00</div>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="icon-btn" id="btnReset" title="Reset (R)" aria-label="Reset timer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7" />
+            <path d="M3 4v5h5" />
+          </svg>
+        </button>
+
+        <button class="primary" id="btnStart">Start</button>
+
+        <button class="icon-btn" id="btnSkip" title="Skip (S)" aria-label="Skip to next phase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4l10 8-10 8V4z" />
+            <path d="M19 5v14" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="today" id="today"></p>
+    </section>
+
+    <p class="hints">
+      <span><kbd>Space</kbd> start / pause</span>
+      <span><kbd>R</kbd> reset</span>
+      <span><kbd>S</kbd> skip</span>
+      <span><kbd>F</kbd> focus</span>
+      <span><kbd>P</kbd> mini</span>
+      <span><kbd>M</kbd> sounds</span>
+    </p>
+  </main>
+</div>
+
+<button class="exit-focus" id="btnExitFocus" title="Exit focus mode (Esc)" aria-label="Exit focus mode">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M18 6L6 18M6 6l12 12" />
+  </svg>
+</button>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-label="Settings" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Settings</h2>
+    <button class="icon-btn" id="btnCloseSettings" aria-label="Close settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="drawer-scroll">
+  <section class="group">
+    <h3>Durations <span>minutes</span></h3>
+
+    <div class="field">
+      <label for="setWork">Focus</label>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="Decrease focus minutes">&minus;</button>
+        <input type="number" id="setWork" min="1" max="90" step="1" inputmode="numeric" value="25" />
+        <button type="button" data-step="1" aria-label="Increase focus minutes">+</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="setShort">Short break</label>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="Decrease short break minutes">&minus;</button>
+        <input type="number" id="setShort" min="1" max="60" step="1" inputmode="numeric" value="5" />
+        <button type="button" data-step="1" aria-label="Increase short break minutes">+</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="setLong">Long break</label>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="Decrease long break minutes">&minus;</button>
+        <input type="number" id="setLong" min="1" max="90" step="1" inputmode="numeric" value="15" />
+        <button type="button" data-step="1" aria-label="Increase long break minutes">+</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="group">
+    <h3>Flow</h3>
+
+    <div class="field">
+      <label for="setEvery">Long break after</label>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="Decrease sessions before a long break">&minus;</button>
+        <input type="number" id="setEvery" min="2" max="8" step="1" inputmode="numeric" value="4" />
+        <button type="button" data-step="1" aria-label="Increase sessions before a long break">+</button>
+      </div>
+    </div>
+
+    <label class="switch-row">
+      <span>Auto-start breaks</span>
+      <input type="checkbox" class="switch" id="setAutoBreak" checked />
+    </label>
+
+    <label class="switch-row">
+      <span>Auto-start next focus</span>
+      <input type="checkbox" class="switch" id="setAutoWork" />
+    </label>
+  </section>
+
+  <section class="group">
+    <h3>Sound &amp; alerts</h3>
+
+    <label class="switch-row">
+      <span>Completion chime</span>
+      <input type="checkbox" class="switch" id="setSound" checked />
+    </label>
+
+    <label class="switch-row">
+      <span>Desktop notifications</span>
+      <input type="checkbox" class="switch" id="setNotify" />
+    </label>
+  </section>
+
+  <section class="group">
+    <h3>Theme <span>10 looks</span></h3>
+    <div class="theme-grid" id="themeGrid" role="radiogroup" aria-label="Theme"></div>
+  </section>
+
+  <p class="drawer-note">Settings save when you close this panel.</p>
+  </div>
+
+  <div class="drawer-actions">
+    <button class="ghost" id="btnInstall" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12" />
+        <path d="M7 10l5 5 5-5" />
+        <path d="M5 21h14" />
+      </svg>
+      Install on this computer
+    </button>
+    <button class="primary" id="btnApply">Done</button>
+    <button class="ghost danger" id="btnResetStats">Reset today's stats</button>
+  </div>
+
+</aside>
+
+<aside class="sound-sheet" id="soundSheet" role="dialog" aria-modal="true" aria-labelledby="soundTitle" aria-hidden="true">
+  <div class="sound-head">
+    <div>
+      <h2 id="soundTitle">Soundscapes</h2>
+      <p class="sound-sub">Endless, lyric-free atmosphere — synthesised live in your browser.</p>
+    </div>
+    <button class="icon-btn" id="btnCloseSounds" aria-label="Close soundscapes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="sound-tabs" id="soundTabs" role="tablist" aria-label="Soundscape categories"></div>
+  <div class="sound-list" id="soundList"></div>
+
+  <div class="sound-foot">
+    <label class="sound-vol" for="soundVol">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z" />
+        <path class="vol-wave" d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path class="vol-wave" d="M18.5 5.5a9 9 0 0 1 0 13" />
+      </svg>
+      <input type="range" id="soundVol" min="0" max="100" step="1" value="60" aria-label="Music volume" />
+      <span id="soundVolLabel">60%</span>
+    </label>
+    <p class="sound-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+        <rect x="3" y="13" width="4" height="7" rx="2" />
+        <rect x="17" y="13" width="4" height="7" rx="2" />
+      </svg>
+      Binaural tracks need headphones
+    </p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

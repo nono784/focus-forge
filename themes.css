@@ -1,0 +1,549 @@
+/* Focus Forge — ten themes.
+   Each one sets its own phase palette, type, ring, controls and background texture. */
+
+/* ============================================================
+   1. EMBER — warm, glassy, the original
+   ============================================================ */
+body[data-theme="ember"] {
+  --w-accent: #ff5f52; --w-accent-2: #ffb45c;
+  --w-soft: rgba(255, 95, 82, 0.16); --w-soft-2: rgba(255, 180, 92, 0.12);
+  --s-accent: #2fe3ae; --s-accent-2: #63d6ff;
+  --s-soft: rgba(47, 227, 174, 0.14); --s-soft-2: rgba(99, 214, 255, 0.12);
+  --l-accent: #9a8bff; --l-accent-2: #5cc0ff;
+  --l-soft: rgba(154, 139, 255, 0.16); --l-soft-2: rgba(92, 192, 255, 0.12);
+}
+
+/* ============================================================
+   2. AURORA — polar night glass, pastel light
+   ============================================================ */
+body[data-theme="aurora"] {
+  --w-accent: #7ef0c8; --w-accent-2: #7cc7ff;
+  --w-soft: rgba(126, 240, 200, 0.14); --w-soft-2: rgba(124, 199, 255, 0.12);
+  --s-accent: #ffb3d9; --s-accent-2: #b79cff;
+  --s-soft: rgba(255, 179, 217, 0.13); --s-soft-2: rgba(183, 156, 255, 0.12);
+  --l-accent: #ffe08a; --l-accent-2: #ffab7a;
+  --l-soft: rgba(255, 224, 138, 0.12); --l-soft-2: rgba(255, 171, 122, 0.12);
+
+  --bg: #050a12; --text: #eef4ff; --muted: #93a3bd;
+  --line: rgba(200, 220, 255, 0.10); --line-strong: rgba(200, 220, 255, 0.24);
+  --surface: rgba(200, 220, 255, 0.03); --surface-2: rgba(200, 220, 255, 0.06);
+  --surface-3: rgba(200, 220, 255, 0.12);
+  --track: rgba(200, 220, 255, 0.08); --tick: rgba(200, 220, 255, 0.18);
+  --dot-off: rgba(200, 220, 255, 0.18);
+  --ink: #061018; --head: #ffffff;
+  --toast-bg: rgba(8, 16, 28, 0.92);
+  --drawer-1: rgba(10, 20, 36, 0.96); --drawer-2: rgba(4, 10, 20, 0.99);
+  --drawer-foot: rgba(6, 12, 22, 0.96);
+  --scrim: rgba(2, 6, 14, 0.55); --shadow: rgba(0, 0, 0, 0.9);
+
+  --ring-width: 5px; --track-width: 5px; --ring-glow: 18px; --head-r: 4.5px;
+  --time-weight: 200; --time-tracking: 0.005em;
+}
+
+body[data-theme="aurora"] .ring-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 6.5%;
+  z-index: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 220, 255, 0.09);
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 58%, transparent 74%);
+  box-shadow: inset 0 0 70px rgba(120, 180, 255, 0.09), 0 0 60px rgba(120, 190, 255, 0.06);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+body[data-theme="aurora"] .ring-inner::before { filter: blur(42px); }
+body[data-theme="aurora"] .time { text-shadow: 0 0 70px rgba(140, 210, 255, 0.28); }
+
+/* ============================================================
+   3. NEON GRID — cyberpunk terminal, hard geometry
+   ============================================================ */
+body[data-theme="neon"] {
+  --w-accent: #ff2bd6; --w-accent-2: #00e5ff;
+  --w-soft: rgba(255, 43, 214, 0.15); --w-soft-2: rgba(0, 229, 255, 0.12);
+  --s-accent: #00ffa3; --s-accent-2: #00d4ff;
+  --s-soft: rgba(0, 255, 163, 0.13); --s-soft-2: rgba(0, 212, 255, 0.11);
+  --l-accent: #b967ff; --l-accent-2: #00e5ff;
+  --l-soft: rgba(185, 103, 255, 0.15); --l-soft-2: rgba(0, 229, 255, 0.11);
+
+  --bg: #05030a; --text: #f4f0ff; --muted: #9b8fb8;
+  --line: rgba(255, 255, 255, 0.10); --line-strong: rgba(255, 255, 255, 0.28);
+  --surface: rgba(255, 43, 214, 0.04); --surface-2: rgba(255, 43, 214, 0.09);
+  --surface-3: rgba(255, 255, 255, 0.14);
+  --track: rgba(255, 255, 255, 0.05); --tick: rgba(255, 255, 255, 0.14);
+  --dot-off: rgba(255, 255, 255, 0.18);
+  --ink: #0a0010; --head: #ffffff;
+  --toast-bg: rgba(10, 3, 18, 0.94);
+  --drawer-1: rgba(18, 6, 30, 0.97); --drawer-2: rgba(6, 2, 12, 0.99);
+  --drawer-foot: rgba(10, 3, 18, 0.97);
+  --scrim: rgba(2, 0, 6, 0.6); --shadow: rgba(0, 0, 0, 0.95);
+
+  --font-time: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  --time-weight: 300; --time-tracking: -0.06em;
+
+  --ring-width: 3px; --track-width: 3px; --ring-cap: butt;
+  --ring-glow: 10px; --head-r: 3px;
+
+  --radius-primary: 3px; --radius-panel: 5px;
+  --btn-pad: 16px 38px; --btn-min: 184px; --btn-tracking: 0.3em;
+}
+
+body[data-theme="neon"]::after {
+  opacity: 1;
+  background-image:
+    linear-gradient(rgba(255, 43, 214, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.08) 1px, transparent 1px);
+  background-size: 46px 46px, 46px 46px;
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 76%);
+}
+
+body[data-theme="neon"] .ticks { display: none; }
+
+body[data-theme="neon"] .progress {
+  filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 20px var(--accent));
+}
+
+body[data-theme="neon"] .primary {
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+}
+
+body[data-theme="neon"] .primary.running {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: inset 0 0 24px rgba(255, 43, 214, 0.12);
+}
+
+body[data-theme="neon"] .dot {
+  border-radius: 1px;
+  width: 6px;
+  height: 6px;
+}
+
+body[data-theme="neon"] .dot.now { border-radius: 1px; }
+
+body[data-theme="neon"] .phase-label {
+  letter-spacing: 0.5em;
+  text-shadow: 0 0 18px var(--accent);
+}
+
+body[data-theme="neon"] .brand .mark { border-radius: 1px; }
+body[data-theme="neon"] .icon-btn { border-radius: 3px; }
+body[data-theme="neon"] .drawer-head h2 { text-transform: uppercase; letter-spacing: 0.18em; font-size: 16px; }
+
+/* ============================================================
+   4. TERMINAL — green phosphor CRT
+   ============================================================ */
+body[data-theme="terminal"] {
+  --w-accent: #7dff9b; --w-accent-2: #2bff88;
+  --w-soft: rgba(125, 255, 155, 0.12); --w-soft-2: rgba(43, 255, 136, 0.08);
+  --s-accent: #ffd166; --s-accent-2: #ffb347;
+  --s-soft: rgba(255, 209, 102, 0.11); --s-soft-2: rgba(255, 179, 71, 0.09);
+  --l-accent: #6fd7ff; --l-accent-2: #3fa9ff;
+  --l-soft: rgba(111, 215, 255, 0.12); --l-soft-2: rgba(63, 169, 255, 0.09);
+
+  --bg: #010603; --text: #b8ffc8; --muted: #5f9e70;
+  --line: rgba(125, 255, 155, 0.12); --line-strong: rgba(125, 255, 155, 0.3);
+  --surface: rgba(125, 255, 155, 0.03); --surface-2: rgba(125, 255, 155, 0.06);
+  --surface-3: rgba(125, 255, 155, 0.1);
+  --track: rgba(125, 255, 155, 0.12); --tick: rgba(125, 255, 155, 0.22);
+  --dot-off: rgba(125, 255, 155, 0.18);
+  --ink: #001a08; --head: #d8ffe4;
+  --toast-bg: rgba(2, 12, 6, 0.95);
+  --drawer-1: rgba(3, 16, 8, 0.97); --drawer-2: rgba(1, 7, 3, 0.99);
+  --drawer-foot: rgba(2, 12, 6, 0.97);
+  --scrim: rgba(0, 4, 2, 0.65); --shadow: rgba(0, 0, 0, 0.95);
+
+  --font-body: "Cascadia Mono", "Consolas", "Courier New", monospace;
+  --font-time: var(--font-body);
+  --time-weight: 400; --time-tracking: -0.05em;
+
+  --ring-width: 6px; --track-width: 6px; --ring-cap: butt;
+  --ring-glow: 6px; --head-r: 4px;
+
+  --radius-primary: 2px; --radius-panel: 3px;
+  --btn-pad: 15px 38px; --btn-min: 180px; --btn-tracking: 0.22em;
+}
+
+body[data-theme="terminal"]::after {
+  opacity: 0.4;
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 180px 50px rgba(0, 0, 0, 0.85);
+}
+
+body[data-theme="terminal"] .aurora { opacity: 0.16; }
+body[data-theme="terminal"] .ring-inner::before { display: none; }
+body[data-theme="terminal"] .time { text-shadow: 0 0 26px rgba(125, 255, 155, 0.35); }
+
+body[data-theme="terminal"] .time::after {
+  content: "▌";
+  position: absolute;
+  right: -0.36em;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: 0.34em;
+  color: var(--accent);
+  opacity: 0.85;
+  animation: cursor 1.1s steps(1) infinite;
+}
+
+body[data-theme="terminal"] .time { position: relative; }
+
+@keyframes cursor {
+  0%, 49% { opacity: 0.85; }
+  50%, 100% { opacity: 0; }
+}
+
+body[data-theme="terminal"] .phase-label::before { content: "["; margin-right: 0.55em; opacity: 0.7; }
+body[data-theme="terminal"] .phase-label::after { content: "]"; margin-left: 0.55em; opacity: 0.7; }
+
+body[data-theme="terminal"] .dot {
+  width: 10px;
+  height: 2px;
+  border-radius: 0;
+}
+
+body[data-theme="terminal"] .dot.on { transform: none; box-shadow: 0 0 10px var(--accent); }
+
+body[data-theme="terminal"] .primary {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  box-shadow: inset 0 0 22px rgba(125, 255, 155, 0.09);
+}
+
+body[data-theme="terminal"] .primary:hover {
+  background: rgba(125, 255, 155, 0.1);
+  box-shadow: 0 0 28px rgba(125, 255, 155, 0.2);
+}
+
+body[data-theme="terminal"] .primary.running {
+  border-color: var(--line-strong);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+body[data-theme="terminal"] .brand .mark { border-radius: 0; box-shadow: 0 0 12px var(--accent); }
+body[data-theme="terminal"] .icon-btn { border-radius: 2px; }
+body[data-theme="terminal"] .drawer-head h2 { text-transform: uppercase; letter-spacing: 0.14em; font-size: 16px; }
+body[data-theme="terminal"] .hints kbd { border-radius: 1px; }
+
+/* ============================================================
+   5. PAPER — light editorial serif, ink on cream
+   ============================================================ */
+body[data-theme="paper"] { color-scheme: light; }
+body[data-theme="paper"] {
+  --w-accent: #b23a2f; --w-accent-2: #d97742;
+  --w-soft: rgba(178, 58, 47, 0.10); --w-soft-2: rgba(217, 119, 66, 0.09);
+  --s-accent: #3f7d5c; --s-accent-2: #6fae86;
+  --s-soft: rgba(63, 125, 92, 0.10); --s-soft-2: rgba(111, 174, 134, 0.09);
+  --l-accent: #3d5a80; --l-accent-2: #6b8fb3;
+  --l-soft: rgba(61, 90, 128, 0.10); --l-soft-2: rgba(107, 143, 179, 0.09);
+
+  --bg: #f4efe5; --text: #23201a; --muted: #6f6656;
+  --line: rgba(35, 32, 26, 0.14); --line-strong: rgba(35, 32, 26, 0.32);
+  --surface: rgba(255, 255, 255, 0.5); --surface-2: rgba(255, 255, 255, 0.75);
+  --surface-3: rgba(35, 32, 26, 0.12);
+  --track: rgba(35, 32, 26, 0.12); --tick: rgba(35, 32, 26, 0.22);
+  --dot-off: rgba(35, 32, 26, 0.22);
+  --ink: #fdf8ee; --head: #fdf8ee;
+  --toast-bg: rgba(250, 245, 236, 0.97);
+  --drawer-1: rgba(249, 244, 235, 0.98); --drawer-2: rgba(240, 233, 221, 0.99);
+  --drawer-foot: rgba(249, 244, 235, 0.98);
+  --scrim: rgba(40, 32, 22, 0.35); --shadow: rgba(60, 45, 30, 0.4);
+
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-time: var(--font-body);
+  --time-weight: 400; --time-tracking: -0.02em;
+
+  --ring-width: 3px; --track-width: 3px; --ring-glow: 0px; --head-r: 3px;
+
+  --radius-primary: 4px; --radius-panel: 6px;
+  --btn-pad: 15px 38px; --btn-min: 176px; --btn-tracking: 0.16em;
+}
+
+body[data-theme="paper"]::after {
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+}
+
+body[data-theme="paper"] .aurora { opacity: 0.16; filter: blur(90px); }
+body[data-theme="paper"] .progress { filter: none; }
+body[data-theme="paper"] .head { fill: var(--accent); filter: none; }
+body[data-theme="paper"] .time { text-shadow: 0 2px 24px rgba(178, 58, 47, 0.12); }
+body[data-theme="paper"] .ring-inner::before { filter: blur(34px); opacity: 0.7; }
+body[data-theme="paper"] .primary { box-shadow: 0 10px 24px -14px rgba(60, 40, 20, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+body[data-theme="paper"] .primary:hover { box-shadow: 0 16px 32px -14px rgba(60, 40, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+body[data-theme="paper"] .primary.running { background: rgba(255, 255, 255, 0.5); box-shadow: none; }
+body[data-theme="paper"] .dot { border-radius: 1px; }
+body[data-theme="paper"] .dot.on { transform: scale(1.05); box-shadow: none; }
+body[data-theme="paper"] .phase-label { letter-spacing: 0.3em; }
+body[data-theme="paper"] .phase-label::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin: 9px auto 0;
+  background: var(--line-strong);
+}
+body[data-theme="paper"] .icon-btn { background: rgba(255, 255, 255, 0.45); }
+body[data-theme="paper"] .drawer-head h2 { font-weight: 600; }
+body[data-theme="paper"] .theme-card { background: rgba(255, 255, 255, 0.4); }
+
+/* ============================================================
+   6. SAKURA — blush, petals, quiet light
+   ============================================================ */
+body[data-theme="sakura"] { color-scheme: light; }
+body[data-theme="sakura"] {
+  --w-accent: #c94f6d; --w-accent-2: #e8849b;
+  --w-soft: rgba(201, 79, 109, 0.10); --w-soft-2: rgba(232, 132, 155, 0.10);
+  --s-accent: #5f9e8f; --s-accent-2: #8dc3b4;
+  --s-soft: rgba(95, 158, 143, 0.10); --s-soft-2: rgba(141, 195, 180, 0.09);
+  --l-accent: #7b6bb5; --l-accent-2: #a596d6;
+  --l-soft: rgba(123, 107, 181, 0.10); --l-soft-2: rgba(165, 150, 214, 0.09);
+
+  --bg: #fdf3f4; --text: #3a2730; --muted: #8a6f77;
+  --line: rgba(58, 39, 48, 0.13); --line-strong: rgba(58, 39, 48, 0.28);
+  --surface: rgba(255, 255, 255, 0.5); --surface-2: rgba(255, 255, 255, 0.72);
+  --surface-3: rgba(58, 39, 48, 0.12);
+  --track: rgba(58, 39, 48, 0.1); --tick: rgba(58, 39, 48, 0.18);
+  --dot-off: rgba(58, 39, 48, 0.18);
+  --ink: #33222a; --head: #ffffff;
+  --toast-bg: rgba(255, 248, 249, 0.97);
+  --drawer-1: rgba(255, 249, 250, 0.98); --drawer-2: rgba(250, 238, 240, 0.99);
+  --drawer-foot: rgba(255, 249, 250, 0.98);
+  --scrim: rgba(70, 40, 50, 0.3); --shadow: rgba(90, 50, 65, 0.35);
+
+  --font-body: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-time: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --time-weight: 300; --time-tracking: -0.01em;
+
+  --ring-width: 4px; --track-width: 4px; --ring-glow: 10px; --head-r: 4px;
+
+  --radius-primary: 999px; --radius-panel: 10px;
+  --btn-pad: 16px 40px; --btn-min: 176px; --btn-tracking: 0.18em;
+}
+
+body[data-theme="sakura"] .aurora { opacity: 0.32; }
+body[data-theme="sakura"] .time { text-shadow: 0 2px 26px rgba(201, 79, 109, 0.16); }
+body[data-theme="sakura"] .primary { box-shadow: 0 12px 28px -14px rgba(201, 79, 109, 0.55); }
+body[data-theme="sakura"] .primary:hover { box-shadow: 0 18px 36px -14px rgba(201, 79, 109, 0.5); }
+body[data-theme="sakura"] .primary.running { background: rgba(255, 255, 255, 0.6); color: var(--text); box-shadow: none; }
+body[data-theme="sakura"] .dot { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+body[data-theme="sakura"] .dot.on { transform: rotate(-45deg) scale(1.1); }
+body[data-theme="sakura"] .dot.now { box-shadow: 0 0 0 1.5px var(--accent); background: transparent; }
+body[data-theme="sakura"] .phase-label { letter-spacing: 0.42em; }
+body[data-theme="sakura"] .icon-btn { background: rgba(255, 255, 255, 0.45); }
+body[data-theme="sakura"] .drawer-head h2 { font-weight: 500; }
+body[data-theme="sakura"] .theme-card { background: rgba(255, 255, 255, 0.4); }
+
+/* ============================================================
+   7. SUNSET — retro horizon, thick warm ring
+   ============================================================ */
+body[data-theme="sunset"] {
+  --w-accent: #ff6a3d; --w-accent-2: #ffb43a;
+  --w-soft: rgba(255, 106, 61, 0.18); --w-soft-2: rgba(255, 180, 58, 0.14);
+  --s-accent: #2ec4b6; --s-accent-2: #7ee8dc;
+  --s-soft: rgba(46, 196, 182, 0.14); --s-soft-2: rgba(126, 232, 220, 0.1);
+  --l-accent: #8f6bff; --l-accent-2: #c77dff;
+  --l-soft: rgba(143, 107, 255, 0.16); --l-soft-2: rgba(199, 125, 255, 0.12);
+
+  --bg: #170a18; --text: #fff1e6; --muted: #c09a92;
+  --line: rgba(255, 220, 200, 0.1); --line-strong: rgba(255, 220, 200, 0.26);
+  --surface: rgba(255, 200, 160, 0.04); --surface-2: rgba(255, 200, 160, 0.07);
+  --surface-3: rgba(255, 220, 200, 0.12);
+  --track: rgba(255, 220, 200, 0.08); --tick: rgba(255, 220, 200, 0.16);
+  --dot-off: rgba(255, 220, 200, 0.18);
+  --ink: #2a0f08; --head: #fff1e6;
+  --toast-bg: rgba(30, 12, 24, 0.92);
+  --drawer-1: rgba(38, 16, 30, 0.97); --drawer-2: rgba(20, 7, 16, 0.99);
+  --drawer-foot: rgba(30, 12, 24, 0.96);
+  --scrim: rgba(20, 5, 15, 0.55); --shadow: rgba(0, 0, 0, 0.85);
+
+  --time-weight: 300; --time-tracking: -0.03em;
+  --ring-width: 12px; --track-width: 12px; --ring-glow: 22px; --head-r: 6px;
+  --radius-primary: 999px; --radius-panel: 14px;
+  --btn-pad: 17px 46px; --btn-min: 190px; --btn-tracking: 0.2em;
+}
+
+body[data-theme="sunset"]::after {
+  opacity: 1;
+  background:
+    radial-gradient(circle at 50% 98%, rgba(255, 196, 92, 0.7) 0%, rgba(255, 110, 60, 0.32) 13%, rgba(255, 70, 120, 0.1) 28%, transparent 50%),
+    linear-gradient(180deg, transparent 55%, rgba(255, 90, 70, 0.09) 100%);
+}
+
+body[data-theme="sunset"] .aurora { opacity: 0.7; }
+body[data-theme="sunset"] .time { text-shadow: 0 0 64px rgba(255, 150, 80, 0.35); }
+body[data-theme="sunset"] .ring-inner::before { filter: blur(44px); }
+body[data-theme="sunset"] .primary {
+  box-shadow: 0 16px 42px -12px rgba(255, 110, 60, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+body[data-theme="sunset"] .dot { width: 6px; height: 6px; }
+
+/* ============================================================
+   8. DEEP SPACE — starfield, orbit ring
+   ============================================================ */
+body[data-theme="space"] {
+  --w-accent: #6c8cff; --w-accent-2: #9b7bff;
+  --w-soft: rgba(108, 140, 255, 0.16); --w-soft-2: rgba(155, 123, 255, 0.13);
+  --s-accent: #35e0d0; --s-accent-2: #6ff0ff;
+  --s-soft: rgba(53, 224, 208, 0.13); --s-soft-2: rgba(111, 240, 255, 0.1);
+  --l-accent: #ff8ad4; --l-accent-2: #c77dff;
+  --l-soft: rgba(255, 138, 212, 0.14); --l-soft-2: rgba(199, 125, 255, 0.12);
+
+  --bg: #030416; --text: #e9edff; --muted: #8f9bc4;
+  --line: rgba(200, 215, 255, 0.09); --line-strong: rgba(200, 215, 255, 0.24);
+  --surface: rgba(200, 215, 255, 0.03); --surface-2: rgba(200, 215, 255, 0.06);
+  --surface-3: rgba(200, 215, 255, 0.1);
+  --track: rgba(200, 215, 255, 0.16); --tick: rgba(200, 215, 255, 0.14);
+  --dot-off: rgba(200, 215, 255, 0.18);
+  --ink: #060a1c; --head: #ffffff;
+  --toast-bg: rgba(6, 10, 30, 0.92);
+  --drawer-1: rgba(10, 16, 40, 0.97); --drawer-2: rgba(3, 6, 20, 0.99);
+  --drawer-foot: rgba(6, 10, 30, 0.96);
+  --scrim: rgba(1, 3, 12, 0.6); --shadow: rgba(0, 0, 0, 0.9);
+
+  --time-weight: 200; --time-tracking: 0.03em;
+  --ring-width: 4px; --track-width: 4px; --ring-glow: 16px; --head-r: 3.5px;
+  --radius-primary: 10px; --radius-panel: 10px;
+  --btn-pad: 16px 42px; --btn-min: 184px; --btn-tracking: 0.24em;
+}
+
+body[data-theme="space"]::after {
+  opacity: 1;
+  background:
+    radial-gradient(60% 45% at 18% 22%, rgba(108, 140, 255, 0.16), transparent 70%),
+    radial-gradient(50% 40% at 82% 72%, rgba(199, 125, 255, 0.13), transparent 70%),
+    radial-gradient(85% 85% at 50% 50%, transparent 52%, rgba(0, 0, 12, 0.55) 100%);
+}
+
+body[data-theme="space"] .track { stroke-dasharray: 1 9; opacity: 0.75; }
+body[data-theme="space"] .ticks { opacity: 0.3; }
+body[data-theme="space"] .phase-label { letter-spacing: 0.5em; }
+body[data-theme="space"] .time { text-shadow: 0 0 60px rgba(108, 140, 255, 0.35); }
+body[data-theme="space"] .primary { box-shadow: 0 14px 40px -14px rgba(108, 140, 255, 0.75); }
+body[data-theme="space"] .brand .mark { box-shadow: 0 0 26px var(--accent); }
+body[data-theme="space"] .ring-inner::before { background: radial-gradient(circle, rgba(108, 140, 255, 0.14), transparent 70%); }
+
+/* ============================================================
+   9. MONOCHROME — gallery minimal, hairline ring
+   ============================================================ */
+body[data-theme="mono"] {
+  --w-accent: #ffffff; --w-accent-2: #cfcfcf;
+  --w-soft: rgba(255, 255, 255, 0.07); --w-soft-2: rgba(255, 255, 255, 0.04);
+  --s-accent: #b9b9b9; --s-accent-2: #8f8f8f;
+  --s-soft: rgba(255, 255, 255, 0.05); --s-soft-2: rgba(255, 255, 255, 0.03);
+  --l-accent: #7f7f7f; --l-accent-2: #bdbdbd;
+  --l-soft: rgba(255, 255, 255, 0.05); --l-soft-2: rgba(255, 255, 255, 0.03);
+
+  --bg: #050505; --text: #f4f4f4; --muted: #8b8b8b;
+  --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.3);
+  --surface: rgba(255, 255, 255, 0.02); --surface-2: rgba(255, 255, 255, 0.05);
+  --surface-3: rgba(255, 255, 255, 0.09);
+  --track: rgba(255, 255, 255, 0.1); --tick: rgba(255, 255, 255, 0.2);
+  --dot-off: rgba(255, 255, 255, 0.2);
+  --ink: #0a0a0a; --head: #ffffff;
+  --toast-bg: rgba(16, 16, 16, 0.94);
+  --drawer-1: rgba(20, 20, 20, 0.97); --drawer-2: rgba(8, 8, 8, 0.99);
+  --drawer-foot: rgba(16, 16, 16, 0.96);
+  --scrim: rgba(0, 0, 0, 0.65); --shadow: rgba(0, 0, 0, 0.9);
+
+  --time-weight: 100; --time-tracking: 0.02em;
+  --ring-width: 2px; --track-width: 2px; --ring-glow: 0px; --head-r: 2.5px;
+  --radius-primary: 999px; --radius-panel: 4px;
+  --btn-pad: 15px 42px; --btn-min: 180px; --btn-tracking: 0.28em;
+}
+
+body[data-theme="mono"] .aurora { opacity: 0.12; }
+body[data-theme="mono"] .ticks { display: none; }
+body[data-theme="mono"] .progress { filter: none; }
+body[data-theme="mono"] .head { filter: none; }
+body[data-theme="mono"] .ring-inner::before { display: none; }
+body[data-theme="mono"] .time { text-shadow: none; }
+body[data-theme="mono"] .phase-label { letter-spacing: 0.5em; color: var(--text); }
+body[data-theme="mono"] .primary {
+  background: transparent;
+  border: 1px solid var(--text);
+  color: var(--text);
+  box-shadow: none;
+}
+body[data-theme="mono"] .primary:hover {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: none;
+}
+body[data-theme="mono"] .primary.running {
+  border-color: var(--line-strong);
+  color: var(--muted);
+  background: transparent;
+}
+body[data-theme="mono"] .primary::after { display: none; }
+body[data-theme="mono"] .dot {
+  width: 14px;
+  height: 2px;
+  border-radius: 0;
+}
+body[data-theme="mono"] .dot.on { transform: none; box-shadow: none; background: var(--text); }
+body[data-theme="mono"] .dot.now { background: var(--muted); opacity: 0.55; box-shadow: none; }
+body[data-theme="mono"] .brand .mark { background: var(--text); box-shadow: none; }
+body[data-theme="mono"] .icon-btn { border-radius: 2px; }
+body[data-theme="mono"] .icon-btn:hover { background: var(--text); color: var(--bg); }
+body[data-theme="mono"] .drawer-head h2 { text-transform: uppercase; letter-spacing: 0.2em; font-size: 16px; font-weight: 500; }
+
+/* ============================================================
+   10. CITRUS — acid lime, chunky and loud
+   ============================================================ */
+body[data-theme="citrus"] {
+  --w-accent: #d4ff3f; --w-accent-2: #a8e000;
+  --w-soft: rgba(212, 255, 63, 0.14); --w-soft-2: rgba(168, 224, 0, 0.09);
+  --s-accent: #7ff2c8; --s-accent-2: #4fd6ff;
+  --s-soft: rgba(127, 242, 200, 0.12); --s-soft-2: rgba(79, 214, 255, 0.1);
+  --l-accent: #ffb03a; --l-accent-2: #ff8a5c;
+  --l-soft: rgba(255, 176, 58, 0.13); --l-soft-2: rgba(255, 138, 92, 0.11);
+
+  --bg: #0a0d03; --text: #f2ffd9; --muted: #a3b07f;
+  --line: rgba(220, 255, 160, 0.12); --line-strong: rgba(220, 255, 160, 0.28);
+  --surface: rgba(220, 255, 160, 0.03); --surface-2: rgba(220, 255, 160, 0.06);
+  --surface-3: rgba(220, 255, 160, 0.1);
+  --track: rgba(220, 255, 160, 0.08); --tick: rgba(220, 255, 160, 0.16);
+  --dot-off: rgba(220, 255, 160, 0.18);
+  --ink: #101500; --head: #f2ffd9;
+  --toast-bg: rgba(14, 18, 4, 0.94);
+  --drawer-1: rgba(18, 24, 6, 0.97); --drawer-2: rgba(8, 11, 2, 0.99);
+  --drawer-foot: rgba(14, 18, 4, 0.96);
+  --scrim: rgba(5, 8, 0, 0.55); --shadow: rgba(0, 0, 0, 0.9);
+
+  --time-weight: 600; --time-tracking: -0.04em;
+  --ring-width: 12px; --track-width: 12px; --ring-glow: 16px; --head-r: 6px;
+  --radius-primary: 18px; --radius-panel: 16px;
+  --btn-pad: 17px 46px; --btn-min: 190px; --btn-tracking: 0.14em;
+}
+
+body[data-theme="citrus"]::after {
+  opacity: 0.8;
+  background-image: repeating-linear-gradient(135deg, rgba(212, 255, 63, 0.05) 0 2px, transparent 2px 20px);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 80%);
+  mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 80%);
+}
+
+body[data-theme="citrus"] .aurora { opacity: 0.4; }
+body[data-theme="citrus"] .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+body[data-theme="citrus"] .phase-label { font-weight: 700; }
+body[data-theme="citrus"] .time { text-shadow: 0 0 50px rgba(212, 255, 63, 0.22); }
+body[data-theme="citrus"] .primary {
+  box-shadow: 0 16px 36px -14px rgba(212, 255, 63, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+body[data-theme="citrus"] .brand .mark { border-radius: 2px; }
