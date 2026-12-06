@@ -46,7 +46,7 @@ opening even when the local server is not running.
 - **Reset** — `R`
 - **Skip to next phase** — `S`
 - **Focus mode** (hides everything but the timer) — `F`, exit with `Esc`
-- **Mini timer** (a tiny always-on-top window, like Meet's minimised call) — `P`
+- **Mini timer** (a tiny always-on-top window, like Meet's minimised call; Chrome / Edge) — `P`
 - **Soundscapes** — `M`, or the note button in the top bar
 - **Settings** — gear icon: focus / short break / long break lengths, sessions before a
   long break, auto-start behaviour, chime, desktop notifications.
