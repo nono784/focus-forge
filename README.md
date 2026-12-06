@@ -4,6 +4,9 @@ A Pomodoro timer that looks as good as it works. 25 minutes of focus, 5 minutes 
 a long break after every fourth session — with a living, animated interface that changes
 colour with each phase, in ten complete visual themes, and endless lyric-free soundscapes.
 
+**Open online:** https://nono784.github.io/focus-forge/ — nothing to install, works in
+Chrome, Edge, Firefox and Safari, and can be installed as an app from the address bar.
+
 ---
 
 ## Run it (no install)
