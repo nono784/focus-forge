@@ -1242,6 +1242,7 @@
 
     el.soundSheet.classList.add('open');
     el.soundSheet.setAttribute('aria-hidden', 'false');
+    el.soundSheet.inert = false;
     el.scrim.classList.add('open');
     document.body.style.overflow = 'hidden';
     setFocus(false);
@@ -1251,6 +1252,7 @@
   function closeSounds(restore) {
     el.soundSheet.classList.remove('open');
     el.soundSheet.setAttribute('aria-hidden', 'true');
+    el.soundSheet.inert = true;
 
     if (!el.drawer.classList.contains('open')) {
       el.scrim.classList.remove('open');
