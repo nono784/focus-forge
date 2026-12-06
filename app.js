@@ -2011,12 +2011,17 @@
     soundCat = tab.dataset.cat;
     renderSoundTabs();
     renderSoundList();
+    const next = el.soundTabs.querySelector(`.sound-tab[data-cat="${soundCat}"]`);
+    if (next) next.focus({ preventScroll: true });
   });
 
   el.soundList.addEventListener('click', (event) => {
     const row = event.target.closest('.sound-row');
     if (!row) return;
-    toggleMusic(row.dataset.track);
+    const id = row.dataset.track;
+    toggleMusic(id);
+    const next = el.soundList.querySelector(`.sound-row[data-track="${id}"]`);
+    if (next) next.focus({ preventScroll: true });
   });
 
   el.soundVol.addEventListener('input', () => {
